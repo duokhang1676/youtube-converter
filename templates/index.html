@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube to MP3/MP4 Converter</title>
+    <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .format-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .format-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .format-option:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+
+        .format-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .format-option .icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.downloading {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+        }
+
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #dc3545;
+            color: #721c24;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 YouTube Converter</h1>
+        <p class="subtitle">Tải video YouTube về MP3 hoặc MP4</p>
+
+        <div class="input-group">
+            <label for="youtube-url">Link YouTube</label>
+            <input type="text" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+
+        <div class="input-group">
+            <label>Chọn định dạng</label>
+            <div class="format-selector">
+                <div class="format-option selected" data-format="mp3">
+                    <div class="icon">🎵</div>
+                    <div>MP3</div>
+                    <small>Audio</small>
+                </div>
+                <div class="format-option" data-format="mp4">
+                    <div class="icon">🎬</div>
+                    <div>MP4</div>
+                    <small>Video</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="quality">Chất lượng</label>
+            <select id="quality">
+                <option value="128">128 kbps (Nhỏ)</option>
+                <option value="192">192 kbps (Cân bằng)</option>
+                <option value="320" selected>320 kbps (Cao nhất)</option>
+            </select>
+        </div>
+
+        <button class="btn" id="download-btn">Tải xuống</button>
+
+        <div class="status" id="status">
+            <div id="status-message">Đang xử lý...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFormat = 'mp3';
+        let downloadId = null;
+        let statusInterval = null;
+
+        // Format selector
+        document.querySelectorAll('.format-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.format-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedFormat = this.dataset.format;
+                
+                // Update quality options
+                const qualitySelect = document.getElementById('quality');
+                if (selectedFormat === 'mp3') {
+                    qualitySelect.innerHTML = `
+                        <option value="128">128 kbps (Nhỏ)</option>
+                        <option value="192">192 kbps (Cân bằng)</option>
+                        <option value="320" selected>320 kbps (Cao nhất)</option>
+                    `;
+                } else {
+                    qualitySelect.innerHTML = `
+                        <option value="360p">360p (Nhỏ)</option>
+                        <option value="480p">480p (Tiêu chuẩn)</option>
+                        <option value="720p">720p HD</option>
+                        <option value="1080p">1080p Full HD</option>
+                        <option value="best" selected>Best (Tốt nhất)</option>
+                    `;
+                }
+            });
+        });
+
+        // Download button
+        document.getElementById('download-btn').addEventListener('click', async function() {
+            const url = document.getElementById('youtube-url').value.trim();
+            const quality = document.getElementById('quality').value;
+            
+            if (!url) {
+                alert('Vui lòng nhập link YouTube!');
+                return;
+            }
+
+            const btn = this;
+            const status = document.getElementById('status');
+            const statusMessage = document.getElementById('status-message');
+            const progressFill = document.getElementById('progress-fill');
+
+            // Reset UI
+            btn.disabled = true;
+            status.className = 'status show downloading';
+            statusMessage.textContent = 'Đang khởi tạo...';
+            progressFill.style.width = '0%';
+
+            try {
+                // Start download
+                const response = await fetch('/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, format: selectedFormat, quality })
+                });
+
+                const data = await response.json();
+                downloadId = data.download_id;
+
+                // Poll status
+                statusInterval = setInterval(async () => {
+                    const statusResponse = await fetch(`/status/${downloadId}`);
+                    const statusData = await statusResponse.json();
+
+                    statusMessage.textContent = statusData.message;
+
+                    if (statusData.status === 'completed') {
+                        clearInterval(statusInterval);
+                        status.className = 'status show success';
+                        progressFill.style.width = '100%';
+                        
+                        // Auto download file
+                        const downloadUrl = `/download-file/${downloadId}`;
+                        const link = document.createElement('a');
+                        link.href = downloadUrl;
+                        link.download = '';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        
+                        // Show success message
+                        statusMessage.textContent = statusData.message + ' - File đang được tải về!';
+                        
+                        btn.disabled = false;
+                    } else if (statusData.status === 'error') {
+                        clearInterval(statusInterval);
+                        status.className = 'status show error';
+                        btn.disabled = false;
+                    } else {
+                        // Update progress
+                        const percent = statusData.progress || '0%';
+                        progressFill.style.width = percent;
+                    }
+                }, 1000);
+
+            } catch (error) {
+                status.className = 'status show error';
+                statusMessage.textContent = 'Lỗi: ' + error.message;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

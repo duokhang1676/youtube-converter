@@ -1,0 +1,16 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.git
+.gitignore
+README.md
+DEPLOYMENT.md
+venv/
+env/
+ENV/
+.vscode/
+.idea/
+*.md
