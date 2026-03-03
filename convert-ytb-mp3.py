@@ -33,19 +33,22 @@ def download_youtube(url, format_type='mp3', quality=None, output_path='download
             'no_warnings': False,
             'extractor_args': {
                 'youtube': {
-                    'player_client': ['android', 'ios', 'web'],
+                    'player_client': ['android_creator', 'android', 'ios', 'mweb'],
                     'skip': ['hls', 'dash', 'translated_subs'],
+                    'player_skip': ['webpage', 'configs', 'js'],
                 }
             },
             'http_headers': {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'User-Agent': 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip',
+                'Accept': '*/*',
                 'Accept-Language': 'en-us,en;q=0.5',
-                'Sec-Fetch-Mode': 'navigate',
+                'Accept-Encoding': 'gzip, deflate',
             },
             'age_limit': None,
             'geo_bypass': True,
             'nocheckcertificate': True,
+            'retries': 3,
+            'fragment_retries': 3,
         }
         format_name = f"MP3 (Audio {quality}kbps)"
         
@@ -68,19 +71,22 @@ def download_youtube(url, format_type='mp3', quality=None, output_path='download
             'no_warnings': False,
             'extractor_args': {
                 'youtube': {
-                    'player_client': ['android', 'ios', 'web'],
+                    'player_client': ['android_creator', 'android', 'ios', 'mweb'],
                     'skip': ['hls', 'dash', 'translated_subs'],
+                    'player_skip': ['webpage', 'configs', 'js'],
                 }
             },
             'http_headers': {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'User-Agent': 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip',
+                'Accept': '*/*',
                 'Accept-Language': 'en-us,en;q=0.5',
-                'Sec-Fetch-Mode': 'navigate',
+                'Accept-Encoding': 'gzip, deflate',
             },
             'age_limit': None,
             'geo_bypass': True,
             'nocheckcertificate': True,
+            'retries': 3,
+            'fragment_retries': 3,
             'merge_output_format': 'mp4',
         }
         format_name = f"MP4 (Video {quality})"
