@@ -41,11 +41,13 @@ Truy cập: **http://localhost:5000**
 
 Xem hướng dẫn chi tiết: [DEPLOYMENT.md](DEPLOYMENT.md)
 
-**Deploy nhanh lên Railway.app:** [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md)
+**Deploy nhanh:**
+- 🚂 **Railway.app**: [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md)
+- 🎨 **Render.com**: [DEPLOY_RENDER.md](DEPLOY_RENDER.md)
 
 ### Các Nền Tảng Hỗ Trợ:
-- ⭐ **Railway.app** - Khuyến nghị (Miễn phí $5/tháng)
-- 🎨 **Render.com** - Free tier vĩnh viễn
+- ⭐ **Railway.app** - Khuyến nghị (Miễn phí $5/tháng, không ngủ)
+- 🎨 **Render.com** - Free tier vĩnh viễn (ngủ sau 15 phút)
 - 🐍 **PythonAnywhere** - Miễn phí, không giới hạn thời gian
 - 🌊 **DigitalOcean** - $200 credit/60 ngày
 - 🐳 **Docker** - Deploy lên bất kỳ cloud nào
@@ -97,12 +99,22 @@ Convert/
 
 ## 🛠️ Xử lý lỗi
 
+**Xem hướng dẫn chi tiết:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+
+**Lỗi: "Sign in to confirm you're not a bot"**
+- ✅ Code đã được cập nhật để bypass tự động
+- Cập nhật yt-dlp: `pip install -U yt-dlp`
+- Nếu vẫn lỗi, thử lại sau vài phút
+
 **Lỗi: "This video is not available"**
 - Cập nhật yt-dlp: `pip install -U yt-dlp`
-- Cài Node.js từ: https://nodejs.org
+- Video có thể bị giới hạn vùng hoặc riêng tư
+- Thử video khác để kiểm tra
 
 **Lỗi: FFmpeg not found**
-- Cài đặt FFmpeg và thêm vào PATH
+- Cài đặt FFmpeg: `winget install FFmpeg`
+- Thêm FFmpeg vào PATH (Windows)
+- Restart terminal sau khi cài
 
 ---
 Phát triển với ❤️ bằng Python + Flask + yt-dlp

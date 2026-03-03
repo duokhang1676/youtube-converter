@@ -47,7 +47,21 @@ def download_youtube_web(url, format_type='mp3', quality='320', download_id=None
             'outtmpl': os.path.join(output_path, '%(title)s.%(ext)s'),
             'quiet': True,
             'no_warnings': True,
-            'extractor_args': {'youtube': {'player_client': ['android', 'web']}},
+            'extractor_args': {
+                'youtube': {
+                    'player_client': ['android', 'ios', 'web'],
+                    'skip': ['hls', 'dash', 'translated_subs'],
+                }
+            },
+            'http_headers': {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-us,en;q=0.5',
+                'Sec-Fetch-Mode': 'navigate',
+            },
+            'age_limit': None,
+            'geo_bypass': True,
+            'nocheckcertificate': True,
             'progress_hooks': [progress_hook],
         }
     else:  # mp4
@@ -66,7 +80,21 @@ def download_youtube_web(url, format_type='mp3', quality='320', download_id=None
             'outtmpl': os.path.join(output_path, '%(title)s.%(ext)s'),
             'quiet': True,
             'no_warnings': True,
-            'extractor_args': {'youtube': {'player_client': ['android', 'web']}},
+            'extractor_args': {
+                'youtube': {
+                    'player_client': ['android', 'ios', 'web'],
+                    'skip': ['hls', 'dash', 'translated_subs'],
+                }
+            },
+            'http_headers': {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-us,en;q=0.5',
+                'Sec-Fetch-Mode': 'navigate',
+            },
+            'age_limit': None,
+            'geo_bypass': True,
+            'nocheckcertificate': True,
             'merge_output_format': 'mp4',
             'progress_hooks': [progress_hook],
         }
@@ -119,6 +147,11 @@ def download_youtube_web(url, format_type='mp3', quality='320', download_id=None
 def index():
     """Render main page"""
     return render_template('index.html')
+
+@app.route('/health')
+def health():
+    """Health check endpoint for monitoring"""
+    return jsonify({'status': 'ok', 'service': 'youtube-converter'}), 200
 
 @app.route('/download', methods=['POST'])
 def download():
